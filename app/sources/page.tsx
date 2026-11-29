@@ -120,11 +120,8 @@ export default function MethodologiePage() {
       <section className="sp" style={{ padding: '0 40px 72px', maxWidth: '760px', margin: '0 auto' }}>
         <div style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: '20px', padding: 'clamp(24px, 5vw, 40px)' }}>
           <h2 style={{ color: C.dark, fontSize: '22px', fontWeight: 800, margin: '0 0 14px', lineHeight: 1.3 }}>Pourquoi DadUp existe</h2>
-          <p style={{ color: C.text, fontSize: '16px', lineHeight: 1.8, margin: '0 0 14px' }}>
-            DadUp est né pendant une grossesse. Le futur papa se posait énormément de questions. Nous avons cherché des réponses partout : livres, sites, forums. Presque rien ne s&apos;adressait directement à lui.
-          </p>
           <p style={{ color: C.text, fontSize: '16px', lineHeight: 1.8, margin: '0 0 32px' }}>
-            Alors nous avons imaginé un accompagnement pensé pour les pères et pour leur place, de la grossesse au premier anniversaire de bébé.
+            Pendant la grossesse, l&apos;information s&apos;adresse surtout à la future mère. Les pères, eux, ont beaucoup de questions et peu de ressources pensées pour eux. DadUp a été conçu pour combler ce manque : un accompagnement dédié au père et à sa place, de la grossesse au premier anniversaire de bébé.
           </p>
           <h2 style={{ color: C.dark, fontSize: '22px', fontWeight: 800, margin: '0 0 14px', lineHeight: 1.3 }}>Comment sont écrits les contenus</h2>
           <p style={{ color: C.text, fontSize: '16px', lineHeight: 1.8, margin: '0 0 14px' }}>
