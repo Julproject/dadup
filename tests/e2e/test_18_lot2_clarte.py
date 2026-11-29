@@ -78,3 +78,35 @@ def test_qui_ecrit_les_contenus(pw):
         q.click()
         assert "équipe DadUp, à partir des recommandations officielles" in page.inner_text("body"), url
     c.close()
+
+
+def test_reperes_et_extrait_sur_l_accueil(pw):
+    c = pw.new_context(viewport={"width": 390, "height": 844})
+    page = c.new_page()
+    page.goto(APP + "/")
+    page.wait_for_load_state("networkidle")
+    texte = page.inner_text("body")
+    assert "Tu n'as pas besoin de tout savoir pour commencer." in texte
+    for mot in ["Comprendre", "Préparer", "Trouver ta place", "À quoi ressemble une semaine dans DadUp", "Semaine 12"]:
+        assert mot in texte, mot
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    for q in ["Est-ce utilisable sur mon téléphone ?", "Comment installer DadUp sur mon téléphone ?", "Pourquoi payer plutôt que chercher gratuitement ?"]:
+        assert page.get_by_role("button", name=q).count() == 1, q
+    c.close()
+
+
+def test_plus_de_sigle_sa_avant_l_achat(pw):
+    # « SA » (semaine d'aménorrhée) n'est pas connu d'un visiteur : écrit en clair avant l'achat
+    c = pw.new_context(viewport={"width": 1280, "height": 900})
+    page = c.new_page()
+    for url in ["/tarifs", "/inclus"]:
+        page.goto(APP + url)
+        page.wait_for_load_state("networkidle")
+        assert not re.search(r"\bSA \d", page.inner_text("body")), url
+    page.goto(APP + "/")
+    page.get_by_role("button", name="Commencer").first.click()
+    dialog = page.get_by_role("dialog")
+    dialog.wait_for()
+    assert "Suivi de bébé semaine par semaine, du début de la grossesse au terme" in dialog.inner_text()
+    assert not re.search(r"\bSA \d", dialog.inner_text())
+    c.close()

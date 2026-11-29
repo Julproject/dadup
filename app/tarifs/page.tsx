@@ -10,7 +10,7 @@ const C = {
 };
 
 const FEATURES = [
-  "Suivi bébé semaine par semaine, de la SA 3 à la SA 41",
+  "Suivi de bébé semaine par semaine, du début de la grossesse au terme",
   "Calendrier des rendez-vous calé sur ta date prévue d'accouchement",
   "Guide accouchement",
   "Valise maternité",
@@ -214,6 +214,18 @@ export default function TarifsPage() {
             {
               q: "Qui écrit les contenus ?",
               r: "L'équipe DadUp, à partir des recommandations officielles (HAS, OMS, Inserm…). Les contenus sont relus tous les 6 mois et ne remplacent pas l'avis de ton équipe soignante."
+            },
+            {
+              q: "Est-ce utilisable sur mon téléphone ?",
+              r: "Oui. DadUp fonctionne sur téléphone, tablette et ordinateur, directement dans ton navigateur. Tu peux aussi l'installer sur ton écran d'accueil pour l'ouvrir comme une app."
+            },
+            {
+              q: "Comment installer DadUp sur mon téléphone ?",
+              r: "Sur iPhone : ouvre dadup.fr dans Safari, touche le bouton Partager, puis « Sur l'écran d'accueil ». Sur Android : ouvre dadup.fr dans Chrome, touche le menu en haut à droite, puis « Installer l'application »."
+            },
+            {
+              q: "Pourquoi payer plutôt que chercher gratuitement ?",
+              r: "Tout existe quelque part en ligne, mais dispersé et rarement écrit pour les pères. DadUp réunit l'essentiel au même endroit, dans l'ordre où tu en as besoin, avec ce que tu peux faire concrètement chaque semaine."
             },
             {
               q: "Comment fonctionne la garantie 14 jours ?",
