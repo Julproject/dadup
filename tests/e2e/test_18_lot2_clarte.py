@@ -16,7 +16,7 @@ def test_aucun_point_median_ni_ancien_bouton(pw):
         for ancien in ["Accéder à DadUp\n", "Accéder maintenant", "41 semaines", "Prends ta place de père"]:
             assert ancien not in texte, (url, ancien)
         boutons = [b.strip() for b in page.locator("button, a").all_inner_texts()]
-        assert "Commencer" not in boutons and "Accéder" not in boutons, url
+        assert "Accéder" not in boutons and "Obtenir mon accès" not in boutons, url
     c.close()
 
 
@@ -28,7 +28,7 @@ def test_premier_ecran_et_badges(pw):
     h1 = re.sub(r"\s+", " ", page.locator("h1").inner_text())
     assert h1 == "Être père commence avant la naissance. DadUp t'aide à savoir comment."
     assert page.locator(".hero-chip").count() == 3
-    page.get_by_role("button", name="Obtenir mon accès pour 49,99 €").first.click()
+    page.get_by_role("button", name="Commencer").first.click()
     assert "Après le paiement, tu reçois un email pour créer ton mot de passe et accéder à ton espace." in page.inner_text("body")
     c.close()
 
