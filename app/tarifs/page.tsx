@@ -212,6 +212,10 @@ export default function TarifsPage() {
               r: "Le contenu s'adapte à ta situation réelle. Tu peux déclarer la naissance à tout moment depuis ton espace."
             },
             {
+              q: "Qui écrit les contenus ?",
+              r: "L'équipe DadUp, à partir des recommandations officielles (HAS, OMS, Inserm…), sans relecture médicale à ce jour. Les contenus sont relus tous les 6 mois et ne remplacent pas l'avis de ton équipe soignante."
+            },
+            {
               q: "Comment fonctionne la garantie 14 jours ?",
               r: "Si DadUp ne te convient pas, écris-nous à hello@dadup.fr dans les 14 jours suivant ton achat. On te rembourse intégralement, sans condition et sans question."
             },

@@ -17,6 +17,10 @@ const QUESTIONS: { q: string; r: string }[] = [
     r: 'Tu reçois un email pour créer ton mot de passe. Ton espace s’ouvre dès que c’est fait. Si l’email n’arrive pas, regarde dans tes spams ou écris-nous à hello@dadup.fr.',
   },
   {
+    q: 'Qui écrit les contenus ?',
+    r: 'L\u2019équipe DadUp, à partir des recommandations officielles (HAS, OMS, Inserm…), sans relecture médicale à ce jour. Les contenus sont relus tous les 6 mois et ne remplacent pas l\u2019avis de ton équipe soignante.',
+  },
+  {
     q: 'Et si ça ne me convient pas ?',
     r: 'Écris-nous à hello@dadup.fr dans les 14 jours suivant ton achat. On te rembourse intégralement, sans condition et sans question.',
   },
