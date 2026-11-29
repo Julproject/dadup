@@ -56,6 +56,18 @@ const EXEMPLES = [
   },
 ];
 
+// Comment sont écrits les contenus (texte validé, découpé en 4 repères)
+const METHODE = [
+  { titre: "Écrits par l'équipe DadUp", texte: "Tous les contenus de l'app sont rédigés par nous, pour les pères.",
+    icone: "M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" },
+  { titre: "À partir des recommandations officielles", texte: "HAS, OMS, Inserm… Les institutions de référence sont présentées plus bas.",
+    icone: "M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5" },
+  { titre: "Sans relecture médicale à ce jour", texte: "Les contenus ne remplacent pas l'avis de ton équipe soignante.",
+    icone: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM12 8v4M12 16h.01" },
+  { titre: "Relus tous les 6 mois", texte: "Pour rester à jour des recommandations.",
+    icone: "M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5" },
+];
+
 export default function MethodologiePage() {
   return (
     <main style={{ minHeight: '100vh', background: C.cream, fontFamily: 'inherit' }}>
@@ -63,12 +75,20 @@ export default function MethodologiePage() {
         *{box-sizing:border-box;margin:0;padding:0;}
         .nl{display:flex;}.nc{display:flex;}
         .sources-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+        .src-duo{display:grid;grid-template-columns:1fr 1px 1fr;gap:56px;align-items:start;}
+        .src-duo-sep{background:#E6E0D5;align-self:stretch;}
+        .src-methode{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;}
+        @media(max-width:980px){.src-methode{grid-template-columns:repeat(2,minmax(0,1fr));}}
         @media(max-width:768px){
           .nl{display:none!important;}.nc{display:none!important;}
           nav{padding:0 16px!important;}
           .sp{padding:48px 20px!important;}
           h1{font-size:32px!important;}
           .sources-grid{grid-template-columns:1fr!important;}
+          .src-duo{grid-template-columns:1fr;gap:40px;}
+          .src-duo-sep{height:1px;}
+          .src-methode{grid-template-columns:1fr;gap:32px;}
+          h2{font-size:26px!important;}
         }
       `}</style>
 
@@ -104,50 +124,61 @@ export default function MethodologiePage() {
         </div>
       </section>
 
-      {/* POURQUOI C'EST IMPORTANT */}
-      <section className="sp" style={{ padding: '72px 40px', maxWidth: '760px', margin: '0 auto' }}>
-        <p style={{ color: C.blue, fontSize: '12px', fontWeight: 700, letterSpacing: '3px', textTransform: 'uppercase', margin: '0 0 20px' }}>Pourquoi ça compte</p>
-        <h2 style={{ color: C.dark, fontSize: '28px', fontWeight: 800, margin: '0 0 20px', lineHeight: 1.3 }}>Un père bien informé prend de meilleures décisions.</h2>
-        <p style={{ color: C.text, fontSize: '16px', lineHeight: 1.85, margin: '0 0 16px' }}>
-          Internet regorge de conseils contradictoires sur la grossesse. Forums, blogs, réseaux sociaux : il est difficile de savoir ce qui est fiable. DadUp fait ce travail de sélection et de vérification.
-        </p>
-        <p style={{ color: C.text, fontSize: '16px', lineHeight: 1.85, margin: 0 }}>
-          Chaque semaine de contenu, chaque information sur le développement de bébé, chaque conseil pratique est issu de publications scientifiques ou de recommandations officielles. Si une information ne peut pas être sourcée, elle n'est pas dans DadUp.
-        </p>
+      {/* LE POURQUOI : deux colonnes */}
+      <section className="sp" style={{ padding: '80px 40px' }}>
+        <div className="src-duo" style={{ maxWidth: '1040px', margin: '0 auto' }}>
+          <div>
+            <p style={{ color: C.blue, fontSize: '12px', fontWeight: 700, letterSpacing: '3px', textTransform: 'uppercase', margin: '0 0 16px' }}>Notre raison d&apos;être</p>
+            <h2 style={{ color: C.dark, fontSize: '28px', fontWeight: 800, margin: '0 0 18px', lineHeight: 1.25 }}>Pourquoi DadUp existe</h2>
+            <p style={{ color: C.text, fontSize: '16px', lineHeight: 1.85, margin: 0 }}>
+              Pendant la grossesse, l&apos;information s&apos;adresse surtout à la future mère. Les pères, eux, ont beaucoup de questions et peu de ressources pensées pour eux. DadUp a été conçu pour combler ce manque : un accompagnement dédié au père et à sa place, de la grossesse au premier anniversaire de bébé.
+            </p>
+          </div>
+          <div className="src-duo-sep" aria-hidden="true" />
+          <div>
+            <p style={{ color: C.blue, fontSize: '12px', fontWeight: 700, letterSpacing: '3px', textTransform: 'uppercase', margin: '0 0 16px' }}>Pourquoi ça compte</p>
+            <h2 style={{ color: C.dark, fontSize: '28px', fontWeight: 800, margin: '0 0 18px', lineHeight: 1.25 }}>Un père bien informé prend de meilleures décisions.</h2>
+            <p style={{ color: C.text, fontSize: '16px', lineHeight: 1.85, margin: '0 0 16px' }}>
+              Internet regorge de conseils contradictoires sur la grossesse. Forums, blogs, réseaux sociaux : il est difficile de savoir ce qui est fiable. DadUp fait ce travail de sélection et de vérification.
+            </p>
+            <p style={{ color: C.text, fontSize: '16px', lineHeight: 1.85, margin: 0 }}>
+              Chaque semaine de contenu, chaque information sur le développement de bébé, chaque conseil pratique est issu de publications scientifiques ou de recommandations officielles. Si une information ne peut pas être sourcée, elle n&apos;est pas dans DadUp.
+            </p>
+          </div>
+        </div>
       </section>
 
-      {/* POURQUOI DADUP EXISTE / COMMENT SONT ÉCRITS LES CONTENUS */}
-      <section className="sp" style={{ padding: '0 40px 72px', maxWidth: '760px', margin: '0 auto' }}>
-        <div style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: '20px', padding: 'clamp(24px, 5vw, 40px)' }}>
-          <h2 style={{ color: C.dark, fontSize: '22px', fontWeight: 800, margin: '0 0 14px', lineHeight: 1.3 }}>Pourquoi DadUp existe</h2>
-          <p style={{ color: C.text, fontSize: '16px', lineHeight: 1.8, margin: '0 0 14px' }}>
-            DadUp est né pendant une grossesse. Le futur papa se posait énormément de questions. Nous avons cherché des réponses partout : livres, sites, forums. Presque rien ne s&apos;adressait directement à lui.
-          </p>
-          <p style={{ color: C.text, fontSize: '16px', lineHeight: 1.8, margin: '0 0 32px' }}>
-            Alors nous avons imaginé un accompagnement pensé pour les pères et pour leur place, de la grossesse au premier anniversaire de bébé.
-          </p>
-          <h2 style={{ color: C.dark, fontSize: '22px', fontWeight: 800, margin: '0 0 14px', lineHeight: 1.3 }}>Comment sont écrits les contenus</h2>
-          <p style={{ color: C.text, fontSize: '16px', lineHeight: 1.8, margin: '0 0 14px' }}>
-            Les contenus sont écrits par l&apos;équipe DadUp. Ils sont rédigés à partir des recommandations officielles (HAS, OMS, Inserm…), sans relecture médicale à ce jour. Ils ne remplacent pas l&apos;avis de ton équipe soignante.
-          </p>
-          <p style={{ color: C.text, fontSize: '16px', lineHeight: 1.8, margin: '0 0 14px' }}>
-            Ils sont relus tous les 6 mois pour rester à jour.
-          </p>
-          <p style={{ color: C.text, fontSize: '16px', lineHeight: 1.8, margin: 0 }}>
+      {/* LA MÉTHODE : comment sont écrits les contenus */}
+      <section className="sp" style={{ background: C.white, padding: '80px 40px', borderTop: `1px solid ${C.border}`, borderBottom: `1px solid ${C.border}` }}>
+        <div style={{ maxWidth: '1040px', margin: '0 auto' }}>
+          <p style={{ color: C.blue, fontSize: '12px', fontWeight: 700, letterSpacing: '3px', textTransform: 'uppercase', margin: '0 0 16px', textAlign: 'center' }}>Notre méthode</p>
+          <h2 style={{ color: C.dark, fontSize: '32px', fontWeight: 800, margin: '0 0 48px', textAlign: 'center', lineHeight: 1.2 }}>Comment sont écrits les contenus</h2>
+          <ul className="src-methode" style={{ listStyle: 'none' }}>
+            {METHODE.map((m) => (
+              <li key={m.titre}>
+                <span aria-hidden="true" style={{ width: '52px', height: '52px', borderRadius: '50%', background: '#F8E9DF', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '18px' }}>
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B4593A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={m.icone} /></svg>
+                </span>
+                <p style={{ color: C.dark, fontSize: '17px', fontWeight: 800, lineHeight: 1.35, margin: '0 0 8px' }}>{m.titre}</p>
+                <p style={{ color: C.text, fontSize: '15px', lineHeight: 1.7, margin: 0 }}>{m.texte}</p>
+              </li>
+            ))}
+          </ul>
+          <p style={{ color: C.text, fontSize: '15px', lineHeight: 1.7, margin: '48px auto 0', textAlign: 'center', maxWidth: '560px' }}>
             Tu as repéré une erreur ou une info dépassée ? Écris-nous à{' '}
             <a href="mailto:hello@dadup.fr" style={{ color: C.dark, fontWeight: 700 }}>hello@dadup.fr</a>.
           </p>
         </div>
       </section>
 
-      {/* SOURCES */}
-      <section style={{ background: C.white, padding: '72px 40px' }}>
-        <div style={{ maxWidth: '900px', margin: '0 auto' }}>
-          <p style={{ color: C.blue, fontSize: '12px', fontWeight: 700, letterSpacing: '3px', textTransform: 'uppercase', margin: '0 0 20px', textAlign: 'center' }}>Nos références</p>
-          <h2 style={{ color: C.dark, fontSize: '32px', fontWeight: 800, margin: '0 0 48px', textAlign: 'center' }}>Les institutions qui guident notre contenu</h2>
+      {/* LES INSTITUTIONS */}
+      <section className="sp" style={{ padding: '80px 40px' }}>
+        <div style={{ maxWidth: '1040px', margin: '0 auto' }}>
+          <p style={{ color: C.blue, fontSize: '12px', fontWeight: 700, letterSpacing: '3px', textTransform: 'uppercase', margin: '0 0 16px', textAlign: 'center' }}>Nos références</p>
+          <h2 style={{ color: C.dark, fontSize: '32px', fontWeight: 800, margin: '0 0 48px', textAlign: 'center', lineHeight: 1.2 }}>Les institutions qui guident notre contenu</h2>
           <div className="sources-grid">
             {SOURCES.map((s, i) => (
-              <div key={i} style={{ background: C.cream, borderRadius: '20px', padding: '28px', border: `1px solid ${C.border}` }}>
+              <div key={i} style={{ background: C.white, borderRadius: '20px', padding: '28px', border: `1px solid ${C.border}` }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '14px' }}>
                   <div style={{ background: s.couleur, color: '#fff', borderRadius: '10px', padding: '8px 14px', fontSize: '15px', fontWeight: 800, flexShrink: 0 }}>
                     {s.sigle}
@@ -155,7 +186,7 @@ export default function MethodologiePage() {
                   <p style={{ color: C.dark, fontSize: '13px', fontWeight: 700, lineHeight: 1.4 }}>{s.nom}</p>
                 </div>
                 <p style={{ color: C.text, fontSize: '14px', lineHeight: 1.75, margin: '0 0 12px' }}>{s.description}</p>
-                <a href={s.url} target="_blank" rel="noopener noreferrer" style={{ color: C.blue, fontSize: '12px', fontWeight: 600, textDecoration: 'none' }}>Visiter le site →</a>
+                <a href={s.url} target="_blank" rel="noopener noreferrer" style={{ color: C.blue, fontSize: '13px', fontWeight: 700, textDecoration: 'none' }}>Visiter le site →</a>
               </div>
             ))}
           </div>
