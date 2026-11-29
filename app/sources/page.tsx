@@ -62,7 +62,7 @@ const METHODE = [
     icone: "M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" },
   { titre: "Sources officielles", texte: "Ils s'appuient sur les recommandations de la HAS, de l'OMS et de l'Inserm.",
     icone: "M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5" },
-  { titre: "Sans relecture médicale", texte: "Aucune à ce jour. Ils ne remplacent pas l'avis de ton équipe soignante.",
+  { titre: "Un complément d'information", texte: "Les contenus ne remplacent pas l'avis de ton équipe soignante.",
     icone: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM12 8v4M12 16h.01" },
   { titre: "Relus tous les 6 mois", texte: "Chaque contenu est revu deux fois par an pour rester à jour.",
     icone: "M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5" },
