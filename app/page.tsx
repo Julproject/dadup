@@ -2,6 +2,7 @@
 import CheckoutModal from '@/app/components/CheckoutModal';
 import { useState } from 'react';
 import FaqCourte from './components/FaqCourte';
+import AccueilReperes from './components/AccueilReperes';
 import TelephoneRealiste from '@/app/components/TelephoneRealiste';
 import { Logo } from './components/Logo';
 
@@ -191,6 +192,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <AccueilReperes />
 
       {/* SECTION CHIFFRES CLÉS : jaune pastel */}
       <section style={{padding:'80px 40px', background:'#F6F1E9'}}>
