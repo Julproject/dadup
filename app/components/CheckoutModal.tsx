@@ -113,7 +113,7 @@ export default function CheckoutModal({ onClose }: { onClose: () => void }) {
           <p style={{ color: C.dark, fontSize: '12px', fontWeight: 700, letterSpacing: '1.5px', textTransform: 'uppercase', margin: '0 0 12px' }}>Inclus</p>
           <ul style={{ display: 'flex', flexDirection: 'column', gap: '8px', listStyle: 'none', margin: 0, padding: 0 }}>
             {[
-              'Suivi bébé de la SA 3 à la SA 41',
+              'Suivi de bébé semaine par semaine, du début de la grossesse au terme',
               'Calendrier des rendez-vous personnalisé',
               'Guide accouchement et valise maternité',
               'Mode post-partum et 1ère année bébé',

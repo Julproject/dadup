@@ -16,7 +16,7 @@ export default function InclusPage() {
 
   const modules = [
     { titre:'Calendrier des rendez-vous', desc:'8 consultations expliquées pas à pas, ce que tu dois demander, ton rôle précis', bg:'#ffffff', border:'#E6E0D5', titleColor:'#15263A', descColor:'#56616B' },
-    { titre:'Suivi bébé semaine par semaine', desc:'SA 3 à SA 41, développement des organes, taille, poids', bg:'#ffffff', border:'#E6E0D5', titleColor:'#15263A', descColor:'#56616B' },
+    { titre:'Suivi bébé semaine par semaine', desc:'Du début de la grossesse au terme : développement des organes, taille, poids', bg:'#ffffff', border:'#E6E0D5', titleColor:'#15263A', descColor:'#56616B' },
     { titre:'Guide accouchement', desc:'Contractions, départ maternité, salle de naissance, comment soutenir', bg:'#ffffff', border:'#E6E0D5', titleColor:'#15263A', descColor:'#56616B' },
     { titre:'Valise maternité', desc:'Checklist complète pour toi, elle et bébé', bg:'#ffffff', border:'#E6E0D5', titleColor:'#15263A', descColor:'#56616B' },
     { titre:'Post-partum décrypté', desc:'Baby blues, manque de sommeil, couple, ton rôle dès le retour', bg:'#ffffff', border:'#E6E0D5', titleColor:'#15263A', descColor:'#56616B' },
@@ -92,7 +92,7 @@ export default function InclusPage() {
           <h1 style={{color:C.white, fontSize:'44px', fontWeight:800, margin:'0 0 20px', lineHeight:1.1, whiteSpace:'nowrap' as const}}>
             Tout ça, <span style={{color:'#C9D8C4'}}>au bon moment</span>
           </h1>
-          <p style={{color:'rgba(255,255,255,0.78)', fontSize:'17px', lineHeight:1.7}}>De SA 3 à SA 41, puis jusqu'au premier anniversaire de bébé.</p>
+          <p style={{color:'rgba(255,255,255,0.78)', fontSize:'17px', lineHeight:1.7}}>Du début de la grossesse au terme, puis jusqu'au premier anniversaire de bébé.</p>
         </div>
       </section>
 

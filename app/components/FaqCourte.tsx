@@ -17,6 +17,18 @@ const QUESTIONS: { q: string; r: string }[] = [
     r: 'Tu reçois un email pour créer ton mot de passe. Ton espace s’ouvre dès que c’est fait. Si l’email n’arrive pas, regarde dans tes spams ou écris-nous à hello@dadup.fr.',
   },
   {
+    q: 'Est-ce utilisable sur mon téléphone ?',
+    r: 'Oui. DadUp fonctionne sur téléphone, tablette et ordinateur, directement dans ton navigateur. Tu peux aussi l\u2019installer sur ton écran d\u2019accueil pour l\u2019ouvrir comme une app.',
+  },
+  {
+    q: 'Comment installer DadUp sur mon téléphone ?',
+    r: 'Sur iPhone : ouvre dadup.fr dans Safari, touche le bouton Partager, puis « Sur l\u2019écran d\u2019accueil ». Sur Android : ouvre dadup.fr dans Chrome, touche le menu en haut à droite, puis « Installer l\u2019application ».',
+  },
+  {
+    q: 'Pourquoi payer plutôt que chercher gratuitement ?',
+    r: 'Tout existe quelque part en ligne, mais dispersé et rarement écrit pour les pères. DadUp réunit l\u2019essentiel au même endroit, dans l\u2019ordre où tu en as besoin, avec ce que tu peux faire concrètement chaque semaine.',
+  },
+  {
     q: 'Qui écrit les contenus ?',
     r: 'L\u2019équipe DadUp, à partir des recommandations officielles (HAS, OMS, Inserm…). Les contenus sont relus tous les 6 mois et ne remplacent pas l\u2019avis de ton équipe soignante.',
   },
