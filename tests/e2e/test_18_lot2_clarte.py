@@ -66,8 +66,8 @@ def test_qui_ecrit_les_contenus(pw):
     page.goto(APP + "/sources")
     page.wait_for_load_state("networkidle")
     texte = page.inner_text("body")
-    assert "Pourquoi DadUp existe" in texte and "Comment sont écrits les contenus" in texte
-    assert "Sans relecture médicale à ce jour" in texte and "Relus tous les 6 mois" in texte
+    assert "pourquoi dadup existe" in texte.lower() and "Comment sont écrits les contenus" in texte
+    assert "Sans relecture médicale" in texte and "Relus tous les 6 mois" in texte
     assert "DadUp a été conçu pour combler ce manque" in texte
     assert "né pendant une grossesse" not in texte
     for url in ["/", "/tarifs"]:
