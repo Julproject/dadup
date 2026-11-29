@@ -111,7 +111,6 @@ export default function Home() {
           .hp-l{left:70px;transform:rotate(-7deg);}
           .hp-r{right:70px;transform:rotate(7deg);}
           .deco-ventre{top:0;right:0;height:100%;width:min(38%,460px);}
-          .deco-coeur{top:120px;left:6%;width:56px;filter:drop-shadow(0 0 6px rgba(227,138,85,.75));overflow:visible;}
           .deco-pieds{bottom:130px;left:8%;width:78px;filter:drop-shadow(0 0 5px rgba(227,138,85,.7));overflow:visible;}
           .deco-etoiles{top:40px;left:22%;width:120px;}
           @media (max-width:768px){
@@ -125,7 +124,7 @@ export default function Home() {
             .hp-l{left:-6px;transform:rotate(-8deg);}
             .hp-r{right:-6px;transform:rotate(8deg);}
             .deco-ventre{top:auto;bottom:0;height:46%;width:60%;opacity:.6;}
-            .deco-coeur,.deco-pieds,.deco-etoiles{display:none;}
+            .deco-pieds,.deco-etoiles{display:none;}
           }
         `}</style>
         <div className="hero-a">
@@ -142,9 +141,6 @@ export default function Home() {
             </defs>
             <path d="M380 -10 C352 70 300 120 292 205 C286 262 250 290 214 352 C168 432 186 548 262 586 C310 610 330 650 336 712" fill="none" stroke="url(#dd-lueur)" strokeWidth="14" filter="url(#dd-flou)" opacity="0.7" />
             <path d="M380 -10 C352 70 300 120 292 205 C286 262 250 290 214 352 C168 432 186 548 262 586 C310 610 330 650 336 712" fill="none" stroke="url(#dd-lueur)" strokeWidth="2.4" strokeLinecap="round" />
-          </svg>
-          <svg className="hero-deco deco-coeur" viewBox="0 0 48 44" aria-hidden="true">
-            <path d="M24 40S4 28 4 14A10 10 0 0 1 24 9a10 10 0 0 1 20 5c0 14-20 26-20 26z" fill="none" stroke="#F2B27E" strokeWidth="1.6" strokeLinejoin="round" opacity="0.85" />
           </svg>
           <svg className="hero-deco deco-pieds" viewBox="0 0 70 64" aria-hidden="true" fill="none" stroke="#F2B27E" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
             <path d="M15 50c-5 0-7.5-4.5-6.5-10.5C9.5 33 12.5 27 18 26.5c5-.5 7 3.5 6 8.5-.7 3.7-2.8 5.8-3 9.6-.2 3.4-2 5.4-6 5.4z" />
@@ -265,23 +261,9 @@ export default function Home() {
         </div>
       </section>
 
-                        {/* SAVOIR AVANT + CTA : section fusionnée */}
+                        {/* FAQ + CTA final */}
       <section style={{padding:'80px 40px', background:'#F6F1E9'}}>
         <div style={{maxWidth:'720px', margin:'0 auto', textAlign:'center' as const}}>
-          {/* Savoir avant : sur le fond crème directement */}
-          <div style={{marginBottom:'72px'}}>
-            <p style={{color:'#9C4A2E', fontSize:'12px', fontWeight:700, letterSpacing:'3px', textTransform:'uppercase' as const, margin:'0 0 20px'}}>Ce que tu peux changer</p>
-            <h2 style={{color:C.dark, fontSize:'40px', fontWeight:800, lineHeight:1.2, margin:'0 0 20px'}}>
-              Savoir ce qui se passe<br/><span style={{color:'#B4593A'}}>avant qu&apos;on te l&apos;explique</span>
-            </h2>
-            <p style={{color:C.text, fontSize:'17px', lineHeight:1.8, margin:'0 auto 32px', maxWidth:'520px'}}>
-              Un père qui comprend prend de meilleures décisions. Il est plus calme le jour J. Il sait quoi faire, et quand le faire.
-            </p>
-            <a href="/pourquoi" style={{display:'inline-flex', alignItems:'center', gap:'8px', color:C.dark, fontSize:'15px', fontWeight:700, textDecoration:'none', borderBottom:`2px solid #B4593A`, paddingBottom:'2px'}}>
-              Pourquoi ça change tout →
-            </a>
-          </div>
-
           <FaqCourte />
         </div>
 
