@@ -50,7 +50,7 @@ export default function PourquoiPage() {
         </div>
         <div className="nc" style={{alignItems:'center', gap:'16px'}}>
           <a href="/login" style={{color:C.dark, fontSize:'14px', fontWeight:600, textDecoration:'none'}}>Se connecter</a>
-          <button onClick={() => setShowModal(true)} style={{background:'#1e2535', color:'#ffffff', border:'none', padding:'11px 22px', borderRadius:'32px', fontSize:'13px', fontWeight:700, cursor:'pointer'}}>Obtenir mon accès</button>
+          <button onClick={() => setShowModal(true)} style={{background:'#1e2535', color:'#ffffff', border:'none', padding:'11px 22px', borderRadius:'32px', fontSize:'13px', fontWeight:700, cursor:'pointer'}}>Commencer</button>
         </div>
         <button className="hamburger" aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)} style={{display:'none', minWidth:'44px', minHeight:'44px', background:'none', border:`1px solid ${C.border}`, padding:'8px 12px', borderRadius:'8px', cursor:'pointer'}}>
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -163,7 +163,7 @@ export default function PourquoiPage() {
             <p style={{color:'rgba(255,255,255,0.78)', fontSize:'16px', margin:'0 0 12px'}}>À deux, dès le premier jour</p>
             <p style={{color:'#C9D8C4', fontSize:'48px', fontWeight:900, margin:'0 0 32px'}}>49,99€</p>
             <button onClick={() => setShowModal(true)} style={{background:'#B4593A', color:'#ffffff', border:'none', padding:'18px 48px', borderRadius:'32px', fontSize:'17px', fontWeight:800, cursor:'pointer', boxShadow:'0 8px 32px rgba(157,176,154,0.5)'}}>
-              Obtenir mon accès pour 49,99 €
+              Commencer
             </button>
             <p style={{color:'rgba(255,255,255,0.78)', fontSize:'13px', margin:'12px 0 0'}}>Paiement unique, satisfait ou remboursé sous 14 jours</p>
           </div>

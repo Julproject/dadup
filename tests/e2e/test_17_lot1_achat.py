@@ -17,7 +17,7 @@ def ouvrir_fenetre(pw, w, h):
     page = c.new_page()
     page.goto(APP + "/")
     page.wait_for_load_state("networkidle")
-    page.get_by_role("button", name="Obtenir mon accès pour 49,99 €").first.click()
+    page.get_by_role("button", name="Commencer").first.click()
     dialog = page.get_by_role("dialog")
     dialog.wait_for()
     return c, page, dialog
@@ -50,7 +50,7 @@ def test_clavier_echap_tab_et_retour(pw):
         assert page.evaluate("!!document.activeElement.closest('[role=dialog]')"), "Tab doit rester dans la fenêtre"
     page.keyboard.press("Escape")
     dialog.wait_for(state="detached")
-    assert page.evaluate("document.activeElement.textContent").strip().startswith("Obtenir mon accès pour 49,99 €")
+    assert page.evaluate("document.activeElement.textContent").strip().startswith("Commencer")
     assert page.evaluate("document.body.style.overflow") != "hidden"
     c.close()
 

@@ -72,7 +72,7 @@ export default function Home() {
         </div>
         <div className="nav-cta-group">
           <a href="/login" style={{color:C.dark, fontSize:'14px', fontWeight:600, textDecoration:'none'}}>Se connecter</a>
-          <button onClick={goToStripe} style={{background:'#1e2535', color:'#ffffff', border:'none', padding:'11px 22px', borderRadius:'32px', fontSize:'13px', fontWeight:700, cursor:'pointer'}}>Obtenir mon accès</button>
+          <button onClick={goToStripe} style={{background:'#1e2535', color:'#ffffff', border:'none', padding:'11px 22px', borderRadius:'32px', fontSize:'13px', fontWeight:700, cursor:'pointer'}}>Commencer</button>
         </div>
         <button className="hamburger" aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)} style={{display:'none', minWidth:'44px', minHeight:'44px', background:'none', border:`1px solid ${C.border}`, padding:'8px 12px', borderRadius:'8px', cursor:'pointer'}}>
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -169,11 +169,11 @@ export default function Home() {
 
           <div style={{display:'flex', flexWrap:'wrap' as const, alignItems:'center', justifyContent:'center', gap:'14px 22px'}}>
             <button onClick={goToStripe} style={{background:'#B4593A', color:'#ffffff', border:'none', minHeight:'54px', padding:'16px 36px', borderRadius:'14px', fontSize:'17px', fontWeight:800, cursor:'pointer'}}>
-              Obtenir mon accès pour 49,99 €
+              Commencer
             </button>
             <a href="/inclus" style={{color:'#ffffff', fontSize:'15px', fontWeight:700, textDecoration:'none', borderBottom:'2px solid rgba(255,255,255,0.35)', paddingBottom:'2px'}}>Voir ce qui est inclus →</a>
           </div>
-          <p style={{color:'rgba(255,255,255,0.78)', fontSize:'13px', margin:'16px 0 0'}}>Paiement unique, sans renouvellement. Remboursé sur simple demande sous 14 jours.</p>
+          <p style={{color:'rgba(255,255,255,0.78)', fontSize:'13px', margin:'16px 0 0'}}>49,99 € en une fois, sans renouvellement. Remboursé sur simple demande sous 14 jours.</p>
 
           <ul className="hero-chips" style={{listStyle:'none', padding:0}}>
             {["De la grossesse au 1er anniversaire",'Basé sur des sources officielles','Sur ton téléphone et ton ordinateur'].map((label) => (
@@ -297,9 +297,9 @@ export default function Home() {
               À deux, dès le premier jour
             </p>
             <button onClick={goToStripe} style={{background:'#B4593A', color:'#ffffff', border:'none', padding:'20px 56px', borderRadius:'32px', fontSize:'18px', fontWeight:800, cursor:'pointer', display:'block', margin:'0 auto 14px', boxShadow:'0 8px 32px rgba(157,176,154,0.5), 0 2px 8px rgba(0,0,0,0.2)'}}>
-              Obtenir mon accès pour 49,99 €
+              Commencer
             </button>
-            <p style={{color:'rgba(255,255,255,0.78)', fontSize:'13px', margin:0}}>Paiement unique, satisfait ou remboursé sous 14 jours</p>
+            <p style={{color:'rgba(255,255,255,0.78)', fontSize:'13px', margin:0}}>49,99 € en une fois, satisfait ou remboursé sous 14 jours</p>
           </div>
         </div>
       </section>
