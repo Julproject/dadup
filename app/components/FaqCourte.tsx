@@ -18,7 +18,7 @@ const QUESTIONS: { q: string; r: string }[] = [
   },
   {
     q: 'Qui écrit les contenus ?',
-    r: 'L\u2019équipe DadUp, à partir des recommandations officielles (HAS, OMS, Inserm…), sans relecture médicale à ce jour. Les contenus sont relus tous les 6 mois et ne remplacent pas l\u2019avis de ton équipe soignante.',
+    r: 'L\u2019équipe DadUp, à partir des recommandations officielles (HAS, OMS, Inserm…). Les contenus sont relus tous les 6 mois et ne remplacent pas l\u2019avis de ton équipe soignante.',
   },
   {
     q: 'Et si ça ne me convient pas ?',

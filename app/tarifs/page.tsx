@@ -213,7 +213,7 @@ export default function TarifsPage() {
             },
             {
               q: "Qui écrit les contenus ?",
-              r: "L'équipe DadUp, à partir des recommandations officielles (HAS, OMS, Inserm…), sans relecture médicale à ce jour. Les contenus sont relus tous les 6 mois et ne remplacent pas l'avis de ton équipe soignante."
+              r: "L'équipe DadUp, à partir des recommandations officielles (HAS, OMS, Inserm…). Les contenus sont relus tous les 6 mois et ne remplacent pas l'avis de ton équipe soignante."
             },
             {
               q: "Comment fonctionne la garantie 14 jours ?",
