@@ -87,8 +87,11 @@ def test_reperes_et_extrait_sur_l_accueil(pw):
     page.wait_for_load_state("networkidle")
     texte = page.inner_text("body")
     assert "Tu n'as pas besoin de tout savoir pour commencer." in texte
-    for mot in ["Comprendre", "Préparer", "Trouver ta place", "À quoi ressemble une semaine dans DadUp", "Semaine 12"]:
+    for mot in ["Comprendre", "Préparer", "Trouver ta place", "Pourquoi ça change tout"]:
         assert mot in texte, mot
+    for retire in ["Onglet Bébé", "À quoi ressemble une semaine dans DadUp", "avant qu'on te l'explique"]:
+        assert retire not in texte, retire
+    assert page.locator(".deco-coeur").count() == 0
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     for q in ["Est-ce utilisable sur mon téléphone ?", "Comment installer DadUp sur mon téléphone ?", "Pourquoi payer plutôt que chercher gratuitement ?"]:
         assert page.get_by_role("button", name=q).count() == 1, q
