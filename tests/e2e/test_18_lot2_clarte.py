@@ -58,3 +58,20 @@ def test_faq_tarifs_au_tutoiement(pw):
     assert "DPA" not in texte
     assert "Je suis déjà bien avancé dans la grossesse" in texte
     c.close()
+
+
+def test_qui_ecrit_les_contenus(pw):
+    c = pw.new_context(viewport={"width": 390, "height": 844})
+    page = c.new_page()
+    page.goto(APP + "/sources")
+    page.wait_for_load_state("networkidle")
+    texte = page.inner_text("body")
+    assert "Pourquoi DadUp existe" in texte and "Comment sont écrits les contenus" in texte
+    assert "sans relecture médicale à ce jour" in texte and "relus tous les 6 mois" in texte
+    for url in ["/", "/tarifs"]:
+        page.goto(APP + url)
+        page.wait_for_load_state("networkidle")
+        q = page.get_by_role("button", name="Qui écrit les contenus ?")
+        q.click()
+        assert "équipe DadUp, à partir des recommandations officielles" in page.inner_text("body"), url
+    c.close()
