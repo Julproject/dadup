@@ -22,12 +22,30 @@ export default function Home() {
 
       <style>{`
         * { box-sizing: border-box; margin: 0; padding: 0; }
+        /* Mise en page commune : une largeur, une marge, un rythme */
+        .s-sec { padding: 96px 0; }
+        .s-blanc { background: #ffffff; }
+        .s-wrap { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+        .s-tete { margin: 0 0 48px; max-width: 760px; }
+        .s-sur { color: #2E5F8A; font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin: 0 0 16px; }
+        .s-h2 { color: #15263A; font-size: 34px !important; font-weight: 800; line-height: 1.2; letter-spacing: -0.3px; margin: 0; text-wrap: balance; }
+        .s-lead { color: #3D4A55; font-size: 16px; line-height: 1.7; margin: 16px 0 0; }
+        .s-split { display: grid; grid-template-columns: minmax(0,4fr) minmax(0,7fr); column-gap: 80px; align-items: start; }
+        @media (min-width: 981px) { .s-split > header { position: sticky; top: 100px; } }
+        @media (max-width: 980px) { .s-split { grid-template-columns: 1fr; row-gap: 32px; } }
+        @media (max-width: 768px) {
+          .s-sec { padding: 64px 0; }
+          .s-wrap { padding: 0 20px; }
+          .s-tete { margin-bottom: 32px; }
+          .s-h2 { font-size: 28px !important; }
+        }
         .nav-links { display: flex; gap: 4px; }
         .nav-cta-group { display: flex; align-items: center; gap: 16px; }
         .hamburger { display: none; }
         .mobile-menu { display: none; }
         .hero-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; max-width: 1200px; margin: 0 auto; padding: 56px 48px; }
-        .stats-4col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .stats-4col { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
+        @media (max-width: 980px) { .stats-4col { grid-template-columns: 1fr 1fr; } }
         .modules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
         .quote-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
         .newbie-grid { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
@@ -54,12 +72,12 @@ export default function Home() {
           .footer-section { padding: 32px 20px !important; }
           h1 { font-size: 32px !important; }
           h2 { font-size: 26px !important; }
-          nav { padding: 0 16px !important; }
+          nav { padding: 0 20px !important; }
         }
       `}</style>
 
       {/* NAV */}
-      <nav style={{background:'#F6F1E9', borderBottom:'none', position:'sticky', top:0, zIndex:50, padding:'0 40px', display:'flex', alignItems:'center', justifyContent:'space-between', height:'68px'}}>
+      <nav style={{background:'#F6F1E9', borderBottom:'none', position:'sticky', top:0, zIndex:50, padding:'0 max(40px, calc((100% - 1120px) / 2))', display:'flex', alignItems:'center', justifyContent:'space-between', height:'68px'}}>
         <div style={{display:'flex', alignItems:'center', gap:'48px'}}>
           <a href="/" style={{display:'flex', alignItems:'center', gap:'10px', textDecoration:'none'}}>
             <Logo fond="creme" hauteur={24} />
@@ -95,9 +113,10 @@ export default function Home() {
       )}
 
       {/* HERO : trois écrans de l'app en éventail */}
-      <section style={{background:'#F6F1E9', padding:'24px 24px 0'}}>
+      <section style={{background:'#F6F1E9', paddingTop:'24px'}}>
+        <div className="s-wrap">
         <style>{`
-          .hero-a{position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(160deg,#0C1D2E 0%,#1A3D5C 62%,#24507A 100%);padding:72px 24px 0;text-align:center;max-width:1392px;margin:0 auto;}
+          .hero-a{position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(160deg,#0C1D2E 0%,#1A3D5C 62%,#24507A 100%);padding:72px 24px 0;text-align:center;margin:0 auto;}
           .hero-a h1{color:#fff;font-size:clamp(32px,5vw,58px);font-weight:800;line-height:1.06;letter-spacing:-1.2px;margin:0 auto 18px;max-width:900px;}
           .hero-a h1 .h1-suite{display:block;margin-top:14px;font-size:.5em;font-weight:700;line-height:1.25;letter-spacing:-0.3px;color:#fff;}
           .hero-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:26px auto 0;max-width:860px;}
@@ -187,16 +206,17 @@ export default function Home() {
             <TelephoneRealiste className="hp hp-c" src="/apercu-accueil.webp" alt="Écran d'accueil de DadUp : compte à rebours, semaine de grossesse et bébé cette semaine" prioritaire />
           </div>
         </div>
+        </div>
       </section>
 
       <AccueilReperes />
 
       {/* SECTION CHIFFRES CLÉS : jaune pastel */}
-      <section style={{padding:'80px 40px', background:'#F6F1E9'}}>
-        <div style={{maxWidth:'1000px', margin:'0 auto'}}>
-          <div style={{textAlign:'center', marginBottom:'48px'}}>
-            <p style={{color:C.blue, fontSize:'12px', fontWeight:700, letterSpacing:'3px', textTransform:'uppercase' as const, margin:'0 0 16px'}}>Ce que DadUp couvre</p>
-            <h2 style={{color:C.dark, fontSize:'36px', fontWeight:800, margin:0, lineHeight:1.2}}>Tout ce dont tu as besoin,<br/>au bon moment</h2>
+      <section className="s-sec s-blanc">
+        <div className="s-wrap">
+          <div className="s-tete">
+            <p className="s-sur">Ce que DadUp couvre</p>
+            <h2 className="s-h2">Tout ce dont tu as besoin, au bon moment</h2>
           </div>
           <div className="stats-4col">
             {[
@@ -205,15 +225,15 @@ export default function Home() {
               {border:'rgba(200,170,255,0.2)', ic:'M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 10h16M9 3v4M15 3v4', label:'Calendrier médical', lc:'#a888f0', title:'Chaque consultation préparée', tc:'#C8AAFF', desc:"Ce qu'on cherche à chaque rendez-vous, les bonnes questions à poser, comment être vraiment présent.", dc:'rgba(200,170,255,0.6)'},
               {border:'rgba(255,240,160,0.25)', ic:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8.5 12.2l2.4 2.4 4.6-5.1', label:'Paiement unique', lc:'#C9D8C4', title:'Sans abonnement', tc:'#FFF0A0', desc:"Tu paies une fois, tu accèdes jusqu'au premier anniversaire de bébé. Pas de surprise.", dc:'rgba(255,240,160,0.6)'},
             ].map((s,i) => (
-              <div key={i} style={{background:'#ffffff', borderRadius:'20px', padding:'28px 32px', boxShadow:'0 8px 32px rgba(0,0,0,0.08)', border:'none'}}>
-                <div style={{display:'flex', alignItems:'center', gap:'12px', margin:'0 0 12px'}}>
-                  <span style={{width:'42px', height:'42px', borderRadius:'50%', background:'#F8E9DF', boxShadow:'0 0 0 6px rgba(242,218,203,0.35)', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0}}>
+              <div key={i} style={{background:'#F6F1E9', borderRadius:'20px', padding:'24px'}}>
+                <div style={{display:'flex', alignItems:'center', gap:'12px', margin:'0 0 16px'}}>
+                  <span style={{width:'42px', height:'42px', borderRadius:'50%', background:'#ffffff', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0}}>
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B4593A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={s.ic} /></svg>
                   </span>
-                  <p style={{color:'#9C4A2E', fontSize:'12px', fontWeight:700, letterSpacing:'2px', textTransform:'uppercase' as const, margin:0}}>{s.label}</p>
+                  <p style={{color:'#9C4A2E', fontSize:'12px', fontWeight:700, letterSpacing:'1.5px', textTransform:'uppercase' as const, margin:0, lineHeight:1.35}}>{s.label}</p>
                 </div>
-                <p style={{color:'#15263A', fontSize:'15px', fontWeight:700, margin:'0 0 8px'}}>{s.title}</p>
-                <p style={{color:'#56616B', fontSize:'13px', margin:0, lineHeight:1.65}}>{s.desc}</p>
+                <p style={{color:'#15263A', fontSize:'16px', fontWeight:800, margin:'0 0 8px', lineHeight:1.35}}>{s.title}</p>
+                <p style={{color:'#3D4A55', fontSize:'14px', margin:0, lineHeight:1.65}}>{s.desc}</p>
               </div>
             ))}
           </div>
@@ -221,11 +241,13 @@ export default function Home() {
       </section>
 
       {/* CE QUE PERSONNE NE T'EXPLIQUE : DÉFILEMENT AUTO */}
-      <section style={{padding:'80px 0', background:'transparent', overflow:'hidden'}}>
-        <div style={{textAlign:'center', marginBottom:'48px', padding:'0 40px'}}>
-          <p style={{color:C.blue, fontSize:'12px', fontWeight:700, letterSpacing:'3px', textTransform:'uppercase' as const, margin:'0 0 16px'}}>Les sujets traités</p>
-          <h2 style={{color:C.dark, fontSize:'36px', fontWeight:800, margin:'0 0 16px', lineHeight:1.2}}>Tout ce que personne<br/>ne t&apos;explique</h2>
-          <p style={{color:C.textLight, fontSize:'15px', margin:'0 auto', maxWidth:'480px', lineHeight:1.7}}>Traités sans détour, au bon moment de la grossesse.</p>
+      <section className="s-sec" style={{overflow:'hidden'}}>
+        <div className="s-wrap">
+          <div className="s-tete" style={{marginBottom:'28px'}}>
+            <p className="s-sur">Les sujets traités</p>
+            <h2 className="s-h2">Tout ce que personne ne t&apos;explique</h2>
+            <p className="s-lead">Traités sans détour, au bon moment de la grossesse.</p>
+          </div>
         </div>
         <style>{`
           @keyframes scrollLeft { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
@@ -234,6 +256,7 @@ export default function Home() {
           .auto-wrap { overflow:hidden; position:relative; background:transparent; padding:20px 0; }
           .auto-wrap::before { content:''; position:absolute; left:0; top:0; bottom:0; width:120px; background:linear-gradient(to right,#F6F1E9 20%,transparent); z-index:2; pointer-events:none; }
           .auto-wrap::after { content:''; position:absolute; right:0; top:0; bottom:0; width:120px; background:linear-gradient(to left,#F6F1E9 20%,transparent); z-index:2; pointer-events:none; }
+          @media (max-width:768px){ .auto-wrap::before,.auto-wrap::after{ width:32px; } }
           .auto-card { flex:0 0 300px; border-radius:20px; padding:28px; box-shadow:0 6px 24px rgba(0,0,0,0.1), 0 2px 6px rgba(0,0,0,0.05); transition:transform .25s ease,box-shadow .25s ease; cursor:default; } .auto-card:hover { transform:translateY(-6px); box-shadow:0 18px 44px rgba(0,0,0,0.15), 0 4px 10px rgba(0,0,0,0.07); }
         `}</style>
         <div className="auto-wrap">
@@ -262,13 +285,17 @@ export default function Home() {
       </section>
 
                         {/* FAQ + CTA final */}
-      <section style={{padding:'80px 40px', background:'#F6F1E9'}}>
-        <div style={{maxWidth:'720px', margin:'0 auto', textAlign:'center' as const}}>
+      <section className="s-sec s-blanc">
+        <div className="s-wrap">
           <FaqCourte />
         </div>
+      </section>
+
+      <section className="s-sec">
+        <div className="s-wrap">
 
         {/* CTA final : photo en fond */}
-        <div style={{borderRadius:'24px', padding:'72px 48px', position:'relative', overflow:'hidden', textAlign:'center' as const, maxWidth:'1200px', margin:'0 auto'}}>
+        <div style={{borderRadius:'24px', padding:'72px 48px', position:'relative', overflow:'hidden', textAlign:'center' as const}}>
           <img src="/main.jpg" alt="Papa et bébé" loading="lazy" decoding="async" width={1400} height={2100} style={{position:'absolute', top:0, left:0, width:'100%', height:'100%', objectFit:'cover', objectPosition:'center 60%', display:'block'}}/>
           <div style={{position:'absolute', top:0, left:0, right:0, bottom:0, background:'linear-gradient(135deg,rgba(10,31,50,0.93) 0%,rgba(26,61,92,0.88) 50%,rgba(29,77,114,0.82) 100%)'}}></div>
           <div style={{position:'absolute', top:'-60px', right:'100px', width:'320px', height:'320px', borderRadius:'50%', background:'radial-gradient(circle,rgba(157,176,154,0.22) 0%,transparent 65%)', pointerEvents:'none'}}></div>
@@ -287,11 +314,12 @@ export default function Home() {
             <p style={{color:'rgba(255,255,255,0.78)', fontSize:'13px', margin:0}}>49,99 € en une fois, satisfait ou remboursé sous 14 jours</p>
           </div>
         </div>
+        </div>
       </section>
 
       {/* FOOTER */}
-      <footer style={{background:'#1A3D5C', borderTop:'none', padding:'40px'}}>
-        <div style={{maxWidth:'1200px', margin:'0 auto', display:'flex', alignItems:'center', justifyContent:'space-between', flexWrap:'wrap' as const, gap:'20px'}}>
+      <footer style={{background:'#1A3D5C', borderTop:'none', padding:'40px 0'}}>
+        <div className="s-wrap" style={{display:'flex', alignItems:'center', justifyContent:'space-between', flexWrap:'wrap' as const, gap:'20px'}}>
           <div style={{display:'flex', alignItems:'center', gap:'8px'}}>
             <Logo fond="marine" hauteur={22} />
             <span style={{color:'rgba(255,255,255,0.78)', fontSize:'13px', marginLeft:'12px', fontStyle:'italic' as const}}>À deux, dès le premier jour</span>
