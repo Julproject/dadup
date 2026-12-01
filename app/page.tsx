@@ -113,15 +113,16 @@ export default function Home() {
       )}
 
       {/* HERO : trois écrans de l'app en éventail */}
-      <section style={{background:'#F6F1E9', paddingTop:'24px'}}>
-        <div className="s-wrap">
+      <section className="hero-sec" style={{background:'#F6F1E9'}}>
+        <div>
         <style>{`
-          .hero-a{position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(160deg,#0C1D2E 0%,#1A3D5C 62%,#24507A 100%);padding:72px 24px 0;text-align:center;margin:0 auto;}
-          .hero-a h1{color:#fff;font-size:clamp(32px,5vw,58px);font-weight:800;line-height:1.06;letter-spacing:-1.2px;margin:0 auto 18px;max-width:900px;}
-          .hero-a h1 .h1-suite{display:block;margin-top:14px;font-size:.5em;font-weight:700;line-height:1.25;letter-spacing:-0.3px;color:#fff;}
-          .hero-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:26px auto 0;max-width:860px;}
-          .hero-chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.16);border-radius:99px;padding:8px 14px;color:#fff;font-size:13px;font-weight:700;}
-          .hero-phones{position:relative;width:min(880px,100%);height:420px;margin:48px auto 0;}
+          /* Fond bleu d'un bord à l'autre ; les téléphones dépassent en bas sur la partie crème */
+          .hero-sec{padding-bottom:80px;}
+          .hero-a{position:relative;background:linear-gradient(160deg,#0C1D2E 0%,#1A3D5C 62%,#24507A 100%);padding:72px 40px 0;text-align:center;}
+          .hero-a h1{color:#fff;font-size:clamp(32px,5vw,58px);font-weight:800;line-height:1.06;letter-spacing:-1.2px;margin:0 auto 24px;max-width:900px;}
+          .hero-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;margin:22px auto 0;max-width:860px;}
+          .hero-chip{display:inline-flex;align-items:center;gap:8px;color:rgba(255,255,255,0.86);font-size:13px;font-weight:600;}
+          .hero-phones{position:relative;width:min(880px,100%);height:470px;margin:48px auto 0;}
           .hero-a > *{position:relative;z-index:1;}
           .hero-a > .hero-deco{position:absolute;z-index:0;pointer-events:none;}
           .hero-phones .hp{position:absolute;}
@@ -129,15 +130,15 @@ export default function Home() {
           .hp-l,.hp-r{top:90px;width:236px;}
           .hp-l{left:70px;transform:rotate(-7deg);}
           .hp-r{right:70px;transform:rotate(7deg);}
-          .deco-ventre{top:0;right:0;height:100%;width:min(38%,460px);}
+          .deco-ventre{top:0;right:max(0px,calc((100% - 1500px) / 2));height:100%;width:min(38%,460px);overflow:hidden;}
           .deco-pieds{bottom:130px;left:8%;width:78px;filter:drop-shadow(0 0 5px rgba(227,138,85,.7));overflow:visible;}
           .deco-etoiles{top:40px;left:22%;width:120px;}
           @media (max-width:768px){
             .hero-a{padding:44px 20px 0;}
             .hero-a h1{letter-spacing:-0.6px;}
-            .hero-chips{gap:6px;margin-top:20px;}
-            .hero-chip{font-size:12px;padding:6px 11px;}
-            .hero-phones{height:300px;margin-top:36px;}
+            .hero-sec{padding-bottom:56px;}
+            .hero-chips{flex-direction:column;align-items:center;gap:8px;margin-top:20px;}
+            .hero-phones{height:330px;margin-top:36px;}
             .hp-c{width:176px;}
             .hp-l,.hp-r{top:64px;width:146px;}
             .hp-l{left:-6px;transform:rotate(-8deg);}
@@ -177,7 +178,7 @@ export default function Home() {
             <span style={{color:'#C9D8C4', fontSize:'12px', fontWeight:700, letterSpacing:'1px'}}>Conçu pour les futurs pères</span>
           </div>
 
-          <h1>Être père commence <span style={{color:'#C9D8C4'}}>avant la naissance.</span> <span className="h1-suite">DadUp t&apos;aide à savoir comment.</span></h1>
+          <h1>Être père commence <span style={{color:'#C9D8C4'}}>avant la naissance.</span></h1>
 
           <p style={{color:'rgba(255,255,255,0.82)', fontSize:'17px', lineHeight:1.6, margin:'0 auto 30px', maxWidth:'620px'}}>
             Le développement de bébé, les rendez-vous à préparer et des actions concrètes pour toi, ta partenaire et votre bébé. Pendant la grossesse, puis jusqu&apos;à son premier anniversaire.
