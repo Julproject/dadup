@@ -42,7 +42,7 @@ function Question({ q, r }: { q: string; r: string }) {
   const [ouvert, setOuvert] = useState(false);
   const id = useId();
   return (
-    <div style={{ background: '#ffffff', borderRadius: '16px', border: '1px solid #E6E0D5', overflow: 'hidden' }}>
+    <div style={{ background: '#FBF8F3', borderRadius: '16px', border: '1px solid #E6E0D5', overflow: 'hidden' }}>
       <button
         onClick={() => setOuvert(!ouvert)}
         aria-expanded={ouvert}
@@ -63,15 +63,17 @@ function Question({ q, r }: { q: string; r: string }) {
 
 export default function FaqCourte() {
   return (
-    <div style={{ textAlign: 'left', marginBottom: '72px' }}>
-      <p style={{ color: '#9C4A2E', fontSize: '12px', fontWeight: 700, letterSpacing: '3px', textTransform: 'uppercase', margin: '0 0 14px', textAlign: 'center' }}>Avant de te lancer</p>
-      <h2 style={{ color: '#15263A', fontSize: '32px', fontWeight: 800, lineHeight: 1.2, margin: '0 0 28px', textAlign: 'center' }}>Tes questions</h2>
+    <div className="s-split">
+      <header>
+        <p className="s-sur">Avant de te lancer</p>
+        <h2 className="s-h2">Tes questions</h2>
+        <p style={{ margin: '24px 0 0' }}>
+          <a href="/tarifs" style={{ display: 'inline-block', color: '#15263A', fontSize: '15px', fontWeight: 700, textDecoration: 'none', borderBottom: '2px solid #B4593A', paddingBottom: '2px' }}>Toutes les questions →</a>
+        </p>
+      </header>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
         {QUESTIONS.map(x => <Question key={x.q} q={x.q} r={x.r} />)}
       </div>
-      <p style={{ textAlign: 'center', margin: '20px 0 0' }}>
-        <a href="/tarifs" style={{ color: '#15263A', fontSize: '14px', fontWeight: 700, textDecoration: 'none', borderBottom: '2px solid #B4593A', paddingBottom: '2px' }}>Toutes les questions →</a>
-      </p>
     </div>
   );
 }
