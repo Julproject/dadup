@@ -26,7 +26,7 @@ def test_premier_ecran_et_badges(pw):
     page.goto(APP + "/")
     page.wait_for_load_state("networkidle")
     h1 = re.sub(r"\s+", " ", page.locator("h1").inner_text())
-    assert h1 == "Être père commence avant la naissance. DadUp t'aide à savoir comment."
+    assert h1 == "Être père commence avant la naissance."
     assert page.locator(".hero-chip").count() == 3
     page.get_by_role("button", name="Commencer").first.click()
     assert "Après le paiement, tu reçois un email pour créer ton mot de passe et accéder à ton espace." in page.inner_text("body")
